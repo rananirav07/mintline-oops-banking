@@ -172,7 +172,7 @@ Run the complete test suite:
 python -m unittest -v
 ```
 
-Latest verified run: **24 tests executed, 24 passed, 0 failed** in [test_bank.py](file:///c:/Users/nirav/Downloads/Mintline-Complete/test_bank.py), covering:
+Latest verified run: **24 tests executed, 24 passed, 0 failed** in [test_bank.py](./test_bank.py), covering:
 - **Inheritance & Polymorphism**: ₹500 minimum balance enforcement, exact-minimum withdrawal, 4% `Decimal` interest & `ROUND_HALF_UP`, duplicate annual interest prevention, ₹10,000 overdraft boundaries, polymorphic behavior across `SavingsAccount` vs `CurrentAccount`, savings settlement closure, and current closure blocked on outstanding overdraft.
 - **Dependency Inversion**: Abstract `AccountStore` rejection, `Bank` contract validation, `InMemoryStore` deep-copy isolation, `JsonStore` vs `InMemoryStore` contract parity, legacy JSON compatibility, and JSON persistence across restarts.
 - **Money Transfers & Atomicity**: Savings↔Current transfers, incoming transfers > ₹10,000, invalid/closed/self-transfer rejections, minimum balance & overdraft enforcement during transfers, matching `transfer_id` and `counterparty` records, money conservation, rollback on account processing failure, rollback on simulated storage write failure, and transfer persistence across restarts.
