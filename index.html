@@ -1,0 +1,2164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Mintline</title>
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --surface: #ffffff;
+    --border: #e3eae5;
+    --border-strong: #c9d7ce;
+    --text: #0f2520;
+    --text-muted: #5b6f69;
+    --forest: #0d4739;
+    --forest-hover: #09392d;
+    --mint-soft: #dff2e7;
+    --mint-avatar: #9fe1c0;
+    --mint-text: #0b4a3a;
+    --plus: #0b7a52;
+    --out-bg: #fbe9e5;
+    --out-fg: #b8443a;
+    --danger: #b53030;
+    --danger-bg: #fdebe8;
+    --focus: #0b6b53;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 3px rgba(15, 37, 32, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a, button, input, select):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
+
+  /* Header / Navbar */
+  .site-header {
+    background: var(--surface);
+    border-block-end: 1px solid var(--border);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+  }
+
+  .header-inner {
+    max-inline-size: 1080px;
+    margin-inline: auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-block-size: 64px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    padding: 4px 2px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    inline-size: 30px;
+    block-size: 30px;
+    border-radius: 9px;
+    background: var(--forest);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-mark::after {
+    content: "";
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: 50%;
+    background: #dff3e8;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .nav-link:hover {
+    background: #eef4f0;
+    color: var(--text);
+  }
+
+  .nav-link[aria-current="page"] {
+    background: var(--mint-soft);
+    color: var(--mint-text);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(13, 71, 57, 0.14);
+  }
+
+  .header-right {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .sim-badge {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 4px 4px 10px;
+    border-radius: 999px;
+    transition: background-color 0.15s;
+  }
+
+  .user-chip:hover {
+    background: #eef4f0;
+  }
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    max-inline-size: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avatar {
+    inline-size: 34px;
+    block-size: 34px;
+    border-radius: 50%;
+    background: var(--mint-avatar);
+    color: var(--mint-text);
+    font-size: 14px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .user-menu-wrap {
+    position: relative;
+  }
+
+  .user-popover {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    inline-size: 230px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 10px 28px rgba(15, 37, 32, 0.12);
+    z-index: 30;
+  }
+
+  .user-popover[hidden] { display: none; }
+
+  .popover-meta {
+    padding: 8px 10px 10px;
+    border-block-end: 1px solid var(--border);
+    margin-block-end: 6px;
+  }
+
+  .popover-meta strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .popover-meta span {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .popover-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    text-align: start;
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .popover-item:hover {
+    background: #eef4f0;
+  }
+
+  .popover-item.danger {
+    color: var(--danger);
+  }
+
+  .popover-item.danger:hover {
+    background: var(--danger-bg);
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .mobile-nav {
+    display: none;
+    border-block-start: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 16px 14px;
+  }
+
+  .mobile-nav.is-open { display: block; }
+
+  /* Main Container */
+  .page-wrap {
+    max-inline-size: 1080px;
+    margin-inline: auto;
+    padding: 32px 24px 56px;
+  }
+
+  .alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-block-end: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .alert:empty { display: none; }
+
+  .alert-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #f4c8c1;
+  }
+
+  .alert-success {
+    background: #e1f4e9;
+    color: #0b5a3d;
+    border: 1px solid #b8e3ca;
+  }
+
+  .alert-info {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #b8e3ca;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .page-head {
+    margin-block-end: 24px;
+  }
+
+  .page-head h1 {
+    margin: 0 0 4px;
+    font-size: clamp(24px, 3vw, 29px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14.5px;
+  }
+
+  /* Home Layout */
+  .home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--forest);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    box-shadow: 0 6px 20px rgba(13, 71, 57, 0.14);
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    inline-size: 240px;
+    block-size: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    inset-inline-end: -55px;
+    inset-block-end: -90px;
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .acct-tag {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.84);
+    letter-spacing: 0.01em;
+  }
+
+  .hide-btn {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .hide-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .hero-label {
+    margin-block-start: 10px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.78);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-amount {
+    margin: 4px 0 22px;
+    font-size: clamp(32px, 4.5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-tile {
+    background: rgba(255, 255, 255, 0.085);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+
+  .stat-tile span {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .stat-tile strong {
+    display: block;
+    margin-block-start: 2px;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+  }
+
+  /* Quick Actions */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-block-start: 16px;
+  }
+
+  .hero-rules {
+    margin-block-start: 14px;
+    padding-block-start: 12px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.85);
+    position: relative;
+    z-index: 1;
+  }
+
+  .interest-pill {
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .interest-pill:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .action-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+
+  .action-tile:hover {
+    border-color: #9ecab4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 37, 32, 0.06);
+  }
+
+  .action-icon {
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    color: var(--mint-text);
+    display: grid;
+    place-items: center;
+  }
+
+  .action-tile span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* Surface Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 12px;
+  }
+
+  .card-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .text-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--mint-text);
+    padding: 4px 6px;
+    border-radius: 6px;
+  }
+
+  .text-link:hover {
+    background: var(--mint-soft);
+  }
+
+  /* Activity List */
+  .tx-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tx-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-block-start: 1px solid #eef2ef;
+  }
+
+  .tx-row:first-child {
+    border-block-start: 0;
+    padding-block-start: 6px;
+  }
+
+  .tx-row:last-child {
+    padding-block-end: 4px;
+  }
+
+  .tx-badge {
+    inline-size: 38px;
+    block-size: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .tx-badge.in {
+    background: var(--mint-soft);
+    color: var(--plus);
+  }
+
+  .tx-badge.out {
+    background: var(--out-bg);
+    color: var(--out-fg);
+  }
+
+  .tx-meta {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .tx-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tx-time {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-block-start: 1px;
+  }
+
+  .tx-right {
+    text-align: end;
+    flex-shrink: 0;
+  }
+
+  .tx-amt {
+    font-size: 14.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .tx-amt.plus {
+    color: var(--plus);
+  }
+
+  .tx-bal {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .empty-state {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  .empty-state p {
+    margin: 0 0 14px;
+  }
+
+  /* Forms & Controls */
+  .auth-card {
+    max-inline-size: 460px;
+    margin: 36px auto;
+    padding: 32px;
+  }
+
+  .auth-card h1, .auth-card h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .auth-sub {
+    margin: 0 0 22px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-block-end: 16px;
+  }
+
+  .field label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .field-hint {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="search"],
+  select {
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: max(1rem, 1em);
+    transition: border-color 0.15s;
+  }
+
+  .input-wrap input {
+    padding-inline-end: 68px;
+  }
+
+  .toggle-vis {
+    position: absolute;
+    inset-inline-end: 8px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mint-text);
+    border-radius: 7px;
+  }
+
+  .toggle-vis:hover {
+    background: var(--mint-soft);
+  }
+
+  input:user-invalid, select:user-invalid {
+    border-color: var(--danger);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14.5px;
+    font-weight: 600;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--forest);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: var(--forest-hover);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--forest);
+    background: #f7faf8;
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #ecc0ba;
+  }
+
+  .btn-danger:hover {
+    background: #fadcd6;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-row .btn-grow {
+    flex: 1 1 140px;
+  }
+
+  /* Segmented Control */
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 5px;
+    background: #eef3ef;
+    border-radius: 12px;
+    margin-block-end: 20px;
+  }
+
+  .seg-btn {
+    min-block-size: 40px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(15, 37, 32, 0.08);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block-start: 8px;
+  }
+
+  .chip {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint-text);
+    background: #f7fbf8;
+  }
+
+  .chip:hover {
+    background: var(--mint-soft);
+    border-color: #9ecab4;
+  }
+
+  /* Activity Filters & Summary */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-block-end: 20px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .summary-card span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .summary-card strong {
+    display: block;
+    margin-block-start: 4px;
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 16px;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: #eef3ef;
+  }
+
+  .pill-btn[aria-pressed="true"] {
+    background: var(--forest);
+    color: #ffffff;
+  }
+
+  .search-input {
+    max-inline-size: 260px;
+  }
+
+  /* Account Details */
+  .kv-list {
+    display: grid;
+    gap: 14px;
+    margin-block-start: 16px;
+  }
+
+  .kv-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block-end: 12px;
+    border-block-end: 1px solid #eef2ef;
+  }
+
+  .kv-item:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .kv-item span {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .kv-item strong {
+    font-size: 14.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .danger-zone {
+    margin-block-start: 24px;
+    border-color: #efd2cd;
+  }
+
+  /* Radio cards for account kind */
+  .radio-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .radio-card {
+    position: relative;
+  }
+
+  .radio-card input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .radio-card label {
+    display: block;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: var(--surface);
+  }
+
+  .radio-card input:checked + label {
+    border-color: var(--forest);
+    background: #eef7f2;
+    box-shadow: inset 0 0 0 1px var(--forest);
+  }
+
+  .radio-card input:focus-visible + label {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .radio-card strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  .radio-card small {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-block-start: 2px;
+  }
+
+  fieldset {
+    border: 0;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  legend {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-block-end: 8px;
+  }
+
+  /* Native Modal Dialog */
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    max-inline-size: 420px;
+    inline-size: calc(100% - 32px);
+    box-shadow: 0 20px 50px rgba(15, 37, 32, 0.22);
+    color: var(--text);
+  }
+
+  dialog::backdrop {
+    background: rgba(15, 37, 32, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  dialog h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+
+  dialog p {
+    margin: 0 0 18px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .home-grid, .two-col {
+      grid-template-columns: 1fr;
+    }
+    .summary-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .header-inner {
+      padding: 12px 16px;
+      gap: 12px;
+    }
+    .site-nav {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+    .mobile-nav .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .mobile-nav .nav-link {
+      text-align: start;
+      padding: 10px 14px;
+    }
+    .page-wrap {
+      padding: 22px 16px 40px;
+    }
+    .quick-actions {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .user-name {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <div class="page-wrap">
+    <div id="banner" role="alert" aria-live="polite"></div>
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <dialog id="close-dialog" aria-labelledby="close-dialog-title">
+    <h2 id="close-dialog-title">Close this account?</h2>
+    <p id="close-dialog-desc">This permanently disables access to your account.</p>
+    <form id="close-form" data-action="close">
+      <div class="field">
+        <label for="close-pin">Confirm with your 4-digit PIN</label>
+        <input id="close-pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required placeholder="4 digits">
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-danger btn-grow" id="close-submit">Confirm closure</button>
+        <button type="button" class="btn btn-secondary" id="close-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="transfer-dialog" aria-labelledby="transfer-dialog-title">
+    <h2 id="transfer-dialog-title">Confirm money transfer</h2>
+    <p id="transfer-dialog-desc"></p>
+    <div class="kv-list" id="transfer-dialog-summary" style="margin-bottom: 20px"></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary btn-grow" id="transfer-confirm">Confirm transfer</button>
+      <button type="button" class="btn btn-secondary" id="transfer-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+<script>
+const header = document.getElementById('site-header');
+const banner = document.getElementById('banner');
+const app = document.getElementById('app');
+const closeDialog = document.getElementById('close-dialog');
+const closeForm = document.getElementById('close-form');
+const closeDialogTitle = document.getElementById('close-dialog-title');
+const closeDialogDesc = document.getElementById('close-dialog-desc');
+const closeSubmitBtn = document.getElementById('close-submit');
+const transferDialog = document.getElementById('transfer-dialog');
+const transferDialogDesc = document.getElementById('transfer-dialog-desc');
+const transferDialogSummary = document.getElementById('transfer-dialog-summary');
+
+let pendingTransfer = null;
+
+let state = {};
+let busy = false;
+let currentTab = 'home';
+let moveMode = 'deposit';
+let activityFilter = 'all';
+let activityQuery = '';
+let hideBalance = false;
+let mobileMenuOpen = false;
+let userMenuOpen = false;
+let justCreatedNumber = '';
+let notice = null; // { type: 'success' | 'error' | 'info', text: string }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const money = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+function formatTime(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
+  if (!m) return (iso || '').replace('T', ' ');
+  const [, y, mo, d, h, min] = m;
+  const hh = Number(h);
+  const hour12 = hh % 12 || 12;
+  const ampm = hh >= 12 ? 'pm' : 'am';
+  return `${Number(d)} ${MONTHS[Number(mo) - 1]} ${y}, ${hour12}:${min} ${ampm}`;
+}
+
+function greetingText() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function totals() {
+  if (typeof state.money_in === 'number' && typeof state.money_out === 'number') {
+    return { moneyIn: state.money_in, moneyOut: state.money_out };
+  }
+  let moneyIn = 0;
+  let moneyOut = 0;
+  for (const t of state.history || []) {
+    if (t.amount > 0) moneyIn += t.amount;
+    else moneyOut += Math.abs(t.amount);
+  }
+  return { moneyIn, moneyOut };
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'dataset') Object.assign(node.dataset, v);
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(typeof child === 'string' || typeof child === 'number' ? document.createTextNode(String(child)) : child);
+  }
+  return node;
+}
+
+function svgIcon(paths, size = 18) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', size);
+  svg.setAttribute('height', size);
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const d of paths) {
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', d);
+    svg.append(p);
+  }
+  return svg;
+}
+
+const ICONS = {
+  plus: () => svgIcon(['M12 5v14', 'M5 12h14']),
+  withdraw: () => svgIcon(['M12 16V4', 'M7 9l5-5 5 5', 'M5 20h14']),
+  transfer: () => svgIcon(['M7 17L17 7', 'M7 7h10v10']),
+  activity: () => svgIcon(['M4 7h16', 'M4 12h12', 'M4 17h8']),
+  account: () => svgIcon(['M20 21a8 8 0 0 0-16 0', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']),
+  arrowUp: () => svgIcon(['M12 19V5', 'M6 11l6-6 6 6'], 16),
+  arrowDown: () => svgIcon(['M12 5v14', 'M6 13l6 6 6-6'], 16),
+  menu: () => svgIcon(['M4 7h16', 'M4 12h16', 'M4 17h16'], 18)
+};
+
+function navigate(tab, opts = {}) {
+  currentTab = tab;
+  if (opts.mode) moveMode = opts.mode;
+  if (!opts.keepNotice) notice = null;
+  mobileMenuOpen = false;
+  userMenuOpen = false;
+  render();
+  app.focus({ preventScroll: true });
+}
+
+function renderBanner() {
+  banner.innerHTML = '';
+  if (!notice || !notice.text) return;
+  const cls = notice.type === 'error' ? 'alert-error' : notice.type === 'success' ? 'alert-success' : 'alert-info';
+  const box = el('div', { class: `alert ${cls}` },
+    el('span', {}, notice.text),
+    el('button', {
+      type: 'button',
+      class: 'text-link',
+      'aria-label': 'Dismiss message',
+      onClick: () => { notice = null; renderBanner(); }
+    }, 'Dismiss')
+  );
+  banner.append(box);
+}
+
+function renderHeader() {
+  header.innerHTML = '';
+  const signedIn = Boolean(state.token);
+
+  const brand = el('button', {
+    type: 'button',
+    class: 'brand',
+    onClick: () => signedIn ? navigate('home') : renderLogin()
+  },
+    el('span', { class: 'brand-mark', 'aria-hidden': 'true' }),
+    el('span', {}, 'Mintline')
+  );
+
+  if (!signedIn) {
+    header.append(
+      el('div', { class: 'header-inner' },
+        brand,
+        el('div', { class: 'header-right' },
+          el('span', { class: 'sim-badge' }, 'Banking simulation · Local only')
+        )
+      )
+    );
+    return;
+  }
+
+  const tabs = [
+    { id: 'home', label: 'Home' },
+    { id: 'move', label: 'Add or withdraw' },
+    { id: 'activity', label: 'Activity' },
+    { id: 'account', label: 'My account' }
+  ];
+
+  const makeNavList = () => el('ul', { class: 'nav-list' },
+    tabs.map(t => el('li', {},
+      el('button', {
+        type: 'button',
+        class: 'nav-link',
+        'aria-current': currentTab === t.id ? 'page' : null,
+        onClick: () => navigate(t.id)
+      }, t.label)
+    ))
+  );
+
+  const initial = (state.customer?.name || 'M').trim().charAt(0).toUpperCase() || 'M';
+  const name = state.customer?.name || 'Account';
+
+  const userPopover = el('div', { id: 'user-popover', class: 'user-popover', hidden: !userMenuOpen },
+    el('div', { class: 'popover-meta' },
+      el('strong', {}, name),
+      el('span', {}, `${state.kind} • • ${state.number.slice(-4)}`)
+    ),
+    el('button', {
+      type: 'button',
+      class: 'popover-item',
+      onClick: () => navigate('account')
+    }, 'My account'),
+    el('button', {
+      type: 'button',
+      class: 'popover-item danger',
+      onClick: () => { userMenuOpen = false; send('logout'); }
+    }, 'Sign out')
+  );
+
+  const userChip = el('button', {
+    type: 'button',
+    class: 'user-chip',
+    'aria-expanded': String(userMenuOpen),
+    'aria-controls': 'user-popover',
+    'aria-label': `Account menu for ${name}`,
+    onClick: (e) => {
+      e.stopPropagation();
+      userMenuOpen = !userMenuOpen;
+      renderHeader();
+    }
+  },
+    el('span', { class: 'user-name' }, name),
+    el('span', { class: 'avatar', 'aria-hidden': 'true' }, initial)
+  );
+
+  const menuToggle = el('button', {
+    type: 'button',
+    class: 'menu-toggle',
+    'aria-expanded': String(mobileMenuOpen),
+    'aria-controls': 'mobile-nav',
+    onClick: () => {
+      mobileMenuOpen = !mobileMenuOpen;
+      renderHeader();
+    }
+  }, ICONS.menu(), el('span', {}, 'Menu'));
+
+  header.append(
+    el('div', { class: 'header-inner' },
+      brand,
+      el('nav', { class: 'site-nav', 'aria-label': 'Primary' }, makeNavList()),
+      el('div', { class: 'header-right' },
+        menuToggle,
+        el('div', { class: 'user-menu-wrap' }, userChip, userPopover)
+      )
+    ),
+    el('nav', {
+      id: 'mobile-nav',
+      class: `mobile-nav${mobileMenuOpen ? ' is-open' : ''}`,
+      'aria-label': 'Primary mobile'
+    }, makeNavList())
+  );
+}
+
+function makePinField({ id, label, autocomplete, required = true, placeholder = '4 digits' }) {
+  const input = el('input', {
+    id,
+    name: 'pin',
+    type: 'password',
+    inputmode: 'numeric',
+    pattern: '[0-9]{4}',
+    maxlength: '4',
+    autocomplete,
+    required,
+    placeholder
+  });
+  const toggle = el('button', {
+    type: 'button',
+    class: 'toggle-vis',
+    'aria-pressed': 'false',
+    onClick: () => {
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      toggle.setAttribute('aria-pressed', String(!showing));
+      toggle.textContent = showing ? 'Show' : 'Hide';
+    }
+  }, 'Show');
+  return el('div', { class: 'field' },
+    el('label', { for: id }, label),
+    el('div', { class: 'input-wrap' }, input, toggle)
+  );
+}
+
+function renderLogin() {
+  document.title = 'Sign in | Mintline';
+  state = {};
+  renderHeader();
+  renderBanner();
+  app.innerHTML = '';
+
+  const form = el('form', {
+    dataset: { action: 'login' },
+    onSubmit: handleFormSubmit
+  },
+    el('div', { class: 'field' },
+      el('label', { for: 'login-number' }, 'Account number'),
+      el('input', {
+        id: 'login-number',
+        name: 'number',
+        type: 'text',
+        inputmode: 'numeric',
+        pattern: '[0-9]{8}',
+        maxlength: '8',
+        autocomplete: 'username',
+        autocorrect: 'off',
+        autocapitalize: 'none',
+        spellcheck: 'false',
+        required: true,
+        placeholder: '8-digit account number'
+      })
+    ),
+    makePinField({ id: 'login-pin', label: 'PIN', autocomplete: 'current-password' }),
+    el('div', { class: 'btn-row' },
+      el('button', { type: 'submit', class: 'btn btn-primary btn-grow' }, 'Sign in'),
+      el('button', { type: 'button', class: 'btn btn-secondary', onClick: () => { notice = null; renderRegister(); } }, 'Create account')
+    )
+  );
+
+  app.append(
+    el('section', { class: 'card auth-card' },
+      el('h1', {}, 'Welcome back'),
+      el('p', { class: 'auth-sub' }, 'Sign in with your 8-digit account number and 4-digit PIN.'),
+      form
+    )
+  );
+}
+
+function renderRegister() {
+  document.title = 'Open an account | Mintline';
+  renderHeader();
+  renderBanner();
+  app.innerHTML = '';
+
+  const form = el('form', {
+    dataset: { action: 'create' },
+    onSubmit: handleFormSubmit
+  },
+    el('div', { class: 'field' },
+      el('label', { for: 'reg-name' }, 'Full name'),
+      el('input', { id: 'reg-name', name: 'name', type: 'text', maxlength: '60', autocomplete: 'name', required: true })
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'reg-mobile' }, 'Mobile number'),
+      el('input', { id: 'reg-mobile', name: 'mobile', type: 'text', inputmode: 'numeric', pattern: '[0-9]{10}', maxlength: '10', autocomplete: 'tel', required: true, placeholder: '10 digits' })
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'reg-email' }, 'Email'),
+      el('input', { id: 'reg-email', name: 'email', type: 'email', autocomplete: 'email', required: true })
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'reg-age' }, 'Age'),
+      el('input', { id: 'reg-age', name: 'age', type: 'number', min: '18', max: '120', required: true })
+    ),
+    el('fieldset', {},
+      el('legend', {}, 'Account type'),
+      el('div', { class: 'radio-cards' },
+        el('div', { class: 'radio-card' },
+          el('input', { type: 'radio', id: 'kind-savings', name: 'kind', value: 'Savings', checked: true }),
+          el('label', { for: 'kind-savings' },
+            el('strong', {}, 'Savings'),
+            el('small', {}, 'Min ₹500 · 4% interest · ₹5,000 limit')
+          )
+        ),
+        el('div', { class: 'radio-card' },
+          el('input', { type: 'radio', id: 'kind-current', name: 'kind', value: 'Current' }),
+          el('label', { for: 'kind-current' },
+            el('strong', {}, 'Current'),
+            el('small', {}, '₹10,000 overdraft · ₹20,000 limit')
+          )
+        )
+      )
+    ),
+    makePinField({ id: 'reg-pin', label: 'PIN', autocomplete: 'new-password' }),
+    el('div', { class: 'btn-row' },
+      el('button', { type: 'submit', class: 'btn btn-primary btn-grow' }, 'Open account'),
+      el('button', { type: 'button', class: 'btn btn-secondary', onClick: () => { notice = null; renderLogin(); } }, 'Cancel')
+    )
+  );
+
+  app.append(
+    el('section', { class: 'card auth-card' },
+      el('h1', {}, 'Open an account'),
+      el('p', { class: 'auth-sub' }, 'Use fictional details only. You will receive an 8-digit account number.'),
+      form
+    )
+  );
+}
+
+function txLabel(t) {
+  const type = t.transaction_type || (t.amount > 0 ? 'deposit' : 'withdrawal');
+  if (type === 'transfer_out') {
+    const base = t.counterparty ? `Transfer to ${t.counterparty}` : 'Outgoing transfer';
+    return t.note ? `${base} · ${t.note}` : base;
+  }
+  if (type === 'transfer_in') {
+    const base = t.counterparty ? `Transfer from ${t.counterparty}` : 'Incoming transfer';
+    return t.note ? `${base} · ${t.note}` : base;
+  }
+  if (type === 'interest') return t.note || 'Annual interest';
+  if (type === 'settlement') return t.note || 'Account closure settlement';
+  return t.note || (t.amount > 0 ? 'Deposit' : 'Withdrawal');
+}
+
+function txRow(t, showDetails = false) {
+  const isIn = t.amount > 0;
+  const title = txLabel(t);
+  const amtText = (isIn ? '+' : '-') + money(Math.abs(t.amount));
+  const subParts = [formatTime(t.time)];
+  if (showDetails && t.transfer_id) subParts.push(t.transfer_id);
+
+  return el('div', { class: 'tx-row' },
+    el('div', { class: `tx-badge ${isIn ? 'in' : 'out'}` }, isIn ? ICONS.arrowDown() : ICONS.arrowUp()),
+    el('div', { class: 'tx-meta' },
+      el('div', { class: 'tx-title' }, title),
+      el('div', { class: 'tx-time' }, subParts.join(' · '))
+    ),
+    el('div', { class: 'tx-right' },
+      el('div', { class: `tx-amt${isIn ? ' plus' : ''}` }, amtText),
+      showDetails ? el('div', { class: 'tx-bal' }, `Balance ${money(t.balance)}`) : null
+    )
+  );
+}
+
+function renderHome() {
+  document.title = 'Home | Mintline';
+  const { moneyIn, moneyOut } = totals();
+  const mask = v => (hideBalance ? '₹••••' : money(v));
+
+  const createdBanner = justCreatedNumber ? el('div', { class: 'alert alert-info' },
+    el('span', {}, `Account opened! Save your 8-digit account number for sign-in: `, el('strong', {}, justCreatedNumber)),
+    el('div', { class: 'btn-row' },
+      el('button', {
+        type: 'button',
+        class: 'btn btn-secondary',
+        onClick: async (e) => {
+          try {
+            await navigator.clipboard.writeText(justCreatedNumber);
+            e.currentTarget.textContent = 'Copied';
+          } catch {}
+        }
+      }, 'Copy number'),
+      el('button', {
+        type: 'button',
+        class: 'text-link',
+        onClick: () => { justCreatedNumber = ''; render(); }
+      }, 'Dismiss')
+    )
+  ) : null;
+
+  const heroRules = [];
+  if (state.minimum_balance > 0) {
+    heroRules.push(
+      el('span', {}, `Min. balance ${money(state.minimum_balance)} · ${state.interest_rate}% annual interest`),
+      el('button', {
+        type: 'button',
+        class: 'interest-pill',
+        onClick: () => send('interest')
+      }, 'Apply interest')
+    );
+  } else if (state.overdraft_limit > 0) {
+    heroRules.push(
+      el('span', {}, `Overdraft limit ${money(state.overdraft_limit)}`),
+      el('span', {}, `Available overdraft: ${hideBalance ? '₹••••' : money(state.available_overdraft)}`)
+    );
+  }
+
+  const heroCard = el('article', { class: 'hero-card' },
+    el('div', { class: 'hero-top' },
+      el('span', { class: 'acct-tag' }, `${state.kind} account • • ${state.number.slice(-4)}`),
+      el('button', {
+        type: 'button',
+        class: 'hide-btn',
+        'aria-pressed': String(hideBalance),
+        onClick: () => { hideBalance = !hideBalance; render(); }
+      }, hideBalance ? 'Show balance' : 'Hide balance')
+    ),
+    el('div', { class: 'hero-label' }, 'Money available to use'),
+    el('div', { class: 'hero-amount' }, mask(state.balance)),
+    el('div', { class: 'hero-stats' },
+      el('div', { class: 'stat-tile' },
+        el('span', {}, 'Money in'),
+        el('strong', {}, mask(moneyIn))
+      ),
+      el('div', { class: 'stat-tile' },
+        el('span', {}, 'Money out'),
+        el('strong', {}, mask(moneyOut))
+      )
+    ),
+    heroRules.length ? el('div', { class: 'hero-rules' }, heroRules) : null
+  );
+
+  const quickActions = el('div', { class: 'quick-actions' },
+    el('button', { type: 'button', class: 'action-tile', onClick: () => navigate('move', { mode: 'deposit' }) },
+      el('span', { class: 'action-icon' }, ICONS.plus()),
+      el('span', {}, 'Add money')
+    ),
+    el('button', { type: 'button', class: 'action-tile', onClick: () => navigate('move', { mode: 'withdraw' }) },
+      el('span', { class: 'action-icon' }, ICONS.withdraw()),
+      el('span', {}, 'Withdraw')
+    ),
+    el('button', { type: 'button', class: 'action-tile', onClick: () => navigate('move', { mode: 'transfer' }) },
+      el('span', { class: 'action-icon' }, ICONS.transfer()),
+      el('span', {}, 'Transfer')
+    ),
+    el('button', { type: 'button', class: 'action-tile', onClick: () => navigate('activity') },
+      el('span', { class: 'action-icon' }, ICONS.activity()),
+      el('span', {}, 'Activity')
+    ),
+    el('button', { type: 'button', class: 'action-tile', onClick: () => navigate('account') },
+      el('span', { class: 'action-icon' }, ICONS.account()),
+      el('span', {}, 'My account')
+    )
+  );
+
+  const recent = (state.history || []).slice(0, 4);
+  const recentCard = el('article', { class: 'card' },
+    el('div', { class: 'card-head' },
+      el('h2', {}, 'Recent activity'),
+      el('button', { type: 'button', class: 'text-link', onClick: () => navigate('activity') }, 'See all')
+    ),
+    recent.length
+      ? el('div', { class: 'tx-list' }, recent.map(t => txRow(t, false)))
+      : el('div', { class: 'empty-state' },
+          el('p', {}, 'No transactions yet. Add money to get started.'),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-primary',
+            onClick: () => navigate('move', { mode: 'deposit' })
+          }, 'Add money')
+        )
+  );
+
+  app.append(
+    el('div', { class: 'page-head' },
+      el('h1', {}, `${greetingText()}, ${state.customer.name}`),
+      el('p', {}, `Here's how your ${state.kind.toLowerCase()} account looks today.`)
+    ),
+    createdBanner,
+    el('div', { class: 'home-grid' },
+      el('div', {}, heroCard, quickActions),
+      recentCard
+    )
+  );
+}
+
+function renderMoveMoney() {
+  document.title = 'Add or withdraw | Mintline';
+  const isDeposit = moveMode === 'deposit';
+  const isTransfer = moveMode === 'transfer';
+  const maxLimit = isDeposit ? 10000 : state.limit;
+
+  const amountInput = el('input', {
+    id: 'move-amount',
+    name: 'amount',
+    type: 'number',
+    min: '1',
+    max: String(maxLimit),
+    step: '1',
+    inputmode: 'numeric',
+    required: true,
+    placeholder: '0'
+  });
+
+  const defaultBtnText = isDeposit ? 'Add money' : (isTransfer ? 'Transfer Money' : 'Withdraw money');
+  const submitBtn = el('button', { type: 'submit', class: 'btn btn-primary btn-grow' }, defaultBtnText);
+
+  amountInput.addEventListener('input', () => {
+    const val = Number(amountInput.value);
+    if (val > 0 && Number.isInteger(val)) {
+      submitBtn.textContent = isDeposit
+        ? `Add ${money(val)}`
+        : (isTransfer ? `Transfer ${money(val)}` : `Withdraw ${money(val)}`);
+    } else {
+      submitBtn.textContent = defaultBtnText;
+    }
+  });
+
+  const presets = [500, 1000, 2500, 5000];
+
+  const receiverField = isTransfer ? el('div', { class: 'field' },
+    el('label', { for: 'move-receiver' }, 'Receiver account number'),
+    el('input', {
+      id: 'move-receiver',
+      name: 'receiver',
+      type: 'text',
+      inputmode: 'numeric',
+      pattern: '[0-9]{8}',
+      maxlength: '8',
+      required: true,
+      placeholder: '8-digit receiver account number'
+    })
+  ) : null;
+
+  const limitHint = isDeposit
+    ? `Up to ${money(maxLimit)} per deposit.`
+    : isTransfer
+      ? `Up to ${money(maxLimit)} per transfer.${state.minimum_balance > 0 ? ` Min balance ${money(state.minimum_balance)} applies.` : ` Overdraft up to ${money(state.overdraft_limit)} available.`}`
+      : `Up to ${money(maxLimit)} per withdrawal.${state.minimum_balance > 0 ? ` Min balance ${money(state.minimum_balance)} applies.` : ` Overdraft up to ${money(state.overdraft_limit)} available.`}`;
+
+  const form = el('form', {
+    dataset: { action: moveMode },
+    onSubmit: (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.currentTarget));
+      if (isTransfer) {
+        pendingTransfer = payload;
+        transferDialogDesc.textContent = 'Review the transfer details before confirming.';
+        transferDialogSummary.innerHTML = '';
+        transferDialogSummary.append(
+          el('div', { class: 'kv-item' }, el('span', {}, 'From account'), el('strong', {}, state.number)),
+          el('div', { class: 'kv-item' }, el('span', {}, 'Receiver account'), el('strong', {}, payload.receiver)),
+          el('div', { class: 'kv-item' }, el('span', {}, 'Amount'), el('strong', {}, money(payload.amount))),
+          payload.note ? el('div', { class: 'kv-item' }, el('span', {}, 'Description'), el('strong', {}, payload.note)) : null
+        );
+        transferDialog.showModal();
+      } else {
+        send(moveMode, payload);
+      }
+    }
+  },
+    el('div', { class: 'segmented', role: 'group', 'aria-label': 'Transaction type' },
+      el('button', {
+        type: 'button',
+        class: 'seg-btn',
+        'aria-pressed': String(isDeposit),
+        onClick: () => { moveMode = 'deposit'; notice = null; render(); }
+      }, 'Add money'),
+      el('button', {
+        type: 'button',
+        class: 'seg-btn',
+        'aria-pressed': String(moveMode === 'withdraw'),
+        onClick: () => { moveMode = 'withdraw'; notice = null; render(); }
+      }, 'Withdraw'),
+      el('button', {
+        type: 'button',
+        class: 'seg-btn',
+        'aria-pressed': String(isTransfer),
+        onClick: () => { moveMode = 'transfer'; notice = null; render(); }
+      }, 'Transfer')
+    ),
+    receiverField,
+    el('div', { class: 'field' },
+      el('label', { for: 'move-amount' }, isTransfer ? 'Transfer amount in whole rupees (₹)' : 'Amount in whole rupees (₹)'),
+      amountInput,
+      el('span', { class: 'field-hint' }, limitHint),
+      el('div', { class: 'chips' },
+        presets.filter(v => v <= maxLimit).map(v =>
+          el('button', {
+            type: 'button',
+            class: 'chip',
+            onClick: () => {
+              amountInput.value = String(v);
+              amountInput.dispatchEvent(new Event('input'));
+              amountInput.focus();
+            }
+          }, money(v))
+        )
+      )
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'move-note' }, 'Description (optional)'),
+      el('input', {
+        id: 'move-note',
+        name: 'note',
+        type: 'text',
+        maxlength: '60',
+        placeholder: isDeposit ? 'e.g. Opening deposit, Salary' : (isTransfer ? 'e.g. Rent, Shared bill' : 'e.g. Groceries, Cash')
+      })
+    ),
+    el('div', { class: 'btn-row' },
+      submitBtn,
+      el('button', { type: 'button', class: 'btn btn-secondary', onClick: () => navigate('home') }, 'Back to Home')
+    )
+  );
+
+  const summary = el('article', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', {}, 'Account summary')),
+    el('div', { class: 'kv-list' },
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Account'),
+        el('strong', {}, `${state.kind} • • ${state.number.slice(-4)}`)
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Available balance'),
+        el('strong', {}, money(state.balance))
+      ),
+      state.minimum_balance > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Minimum balance'),
+        el('strong', {}, money(state.minimum_balance))
+      ) : null,
+      Number(state.interest_rate) > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Annual interest rate'),
+        el('strong', {}, `${state.interest_rate}% p.a.`)
+      ) : null,
+      state.overdraft_limit > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Overdraft limit'),
+        el('strong', {}, money(state.overdraft_limit))
+      ) : null,
+      state.overdraft_limit > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Available overdraft'),
+        el('strong', {}, money(state.available_overdraft))
+      ) : null,
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Deposit limit'),
+        el('strong', {}, `${money(10000)} / txn`)
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Debit / transfer limit'),
+        el('strong', {}, `${money(state.limit)} / txn`)
+      )
+    )
+  );
+
+  app.append(
+    el('div', { class: 'page-head' },
+      el('h1', {}, 'Add, withdraw & transfer'),
+      el('p', {}, `Move money in, out, or to another account from your ${state.kind.toLowerCase()} account.`)
+    ),
+    el('div', { class: 'two-col' },
+      el('article', { class: 'card' }, form),
+      summary
+    )
+  );
+}
+
+function renderActivity() {
+  document.title = 'Activity | Mintline';
+  const { moneyIn, moneyOut } = totals();
+  const q = activityQuery.trim().toLowerCase();
+
+  const filtered = (state.history || []).filter(t => {
+    if (activityFilter === 'in' && t.amount <= 0) return false;
+    if (activityFilter === 'out' && t.amount >= 0) return false;
+    if (q) {
+      const label = (t.note || (t.amount > 0 ? 'deposit' : 'withdrawal')).toLowerCase();
+      const amtStr = String(Math.abs(t.amount));
+      if (!label.includes(q) && !amtStr.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const mask = v => (hideBalance ? '₹••••' : money(v));
+
+  const searchInput = el('input', {
+    id: 'tx-search',
+    type: 'search',
+    class: 'search-input',
+    placeholder: 'Search note or amount',
+    'aria-label': 'Search transactions by note or amount',
+    value: activityQuery,
+    onInput: (e) => {
+      activityQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const next = document.getElementById('tx-search');
+      if (next) {
+        next.focus();
+        next.setSelectionRange(pos, pos);
+      }
+    }
+  });
+
+  app.append(
+    el('div', { class: 'page-head' },
+      el('h1', {}, 'Activity'),
+      el('p', {}, `Full transaction history for your ${state.kind.toLowerCase()} account.`)
+    ),
+    el('div', { class: 'summary-strip' },
+      el('div', { class: 'summary-card' },
+        el('span', {}, 'Money in'),
+        el('strong', { style: 'color: var(--plus)' }, mask(moneyIn))
+      ),
+      el('div', { class: 'summary-card' },
+        el('span', {}, 'Money out'),
+        el('strong', {}, mask(moneyOut))
+      ),
+      el('div', { class: 'summary-card' },
+        el('span', {}, 'Available balance'),
+        el('strong', {}, mask(state.balance))
+      )
+    ),
+    el('article', { class: 'card' },
+      el('search', { class: 'filter-bar' },
+        el('div', { class: 'pill-group', role: 'group', 'aria-label': 'Filter transactions' },
+          [
+            { id: 'all', label: 'All' },
+            { id: 'in', label: 'Money in' },
+            { id: 'out', label: 'Money out' }
+          ].map(f => el('button', {
+            type: 'button',
+            class: 'pill-btn',
+            'aria-pressed': String(activityFilter === f.id),
+            onClick: () => { activityFilter = f.id; render(); }
+          }, f.label))
+        ),
+        searchInput
+      ),
+      filtered.length
+        ? el('div', { class: 'tx-list' }, filtered.map(t => txRow(t, true)))
+        : el('div', { class: 'empty-state' },
+            el('p', {}, (state.history || []).length ? 'No transactions match your filter.' : 'Your first deposit will appear here.'),
+            (state.history || []).length
+              ? el('button', {
+                  type: 'button',
+                  class: 'btn btn-secondary',
+                  onClick: () => { activityFilter = 'all'; activityQuery = ''; render(); }
+                }, 'Clear filters')
+              : el('button', {
+                  type: 'button',
+                  class: 'btn btn-primary',
+                  onClick: () => navigate('move', { mode: 'deposit' })
+                }, 'Add money')
+          )
+    )
+  );
+}
+
+function renderAccount() {
+  document.title = 'My account | Mintline';
+
+  const profileForm = el('form', {
+    dataset: { action: 'update' },
+    onSubmit: handleFormSubmit
+  },
+    el('div', { class: 'field' },
+      el('label', { for: 'acct-name' }, 'Full name'),
+      el('input', { id: 'acct-name', name: 'name', type: 'text', maxlength: '60', autocomplete: 'name', required: true, value: state.customer.name })
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'acct-mobile' }, 'Mobile number'),
+      el('input', { id: 'acct-mobile', name: 'mobile', type: 'text', inputmode: 'numeric', pattern: '[0-9]{10}', maxlength: '10', autocomplete: 'tel', required: true, value: state.customer.mobile })
+    ),
+    el('div', { class: 'field' },
+      el('label', { for: 'acct-email' }, 'Email'),
+      el('input', { id: 'acct-email', name: 'email', type: 'email', autocomplete: 'email', required: true, value: state.customer.email })
+    ),
+    makePinField({ id: 'acct-pin', label: 'New PIN (optional)', autocomplete: 'new-password', required: false, placeholder: 'Leave blank to keep current PIN' }),
+    el('div', { class: 'btn-row' },
+      el('button', { type: 'submit', class: 'btn btn-primary' }, 'Save changes')
+    )
+  );
+
+  const overviewCard = el('article', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', {}, 'Account details')),
+    el('div', { class: 'kv-list' },
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Account number'),
+        el('div', { class: 'btn-row' },
+          el('strong', {}, state.number),
+          el('button', {
+            type: 'button',
+            class: 'text-link',
+            onClick: async (e) => {
+              try {
+                await navigator.clipboard.writeText(state.number);
+                e.currentTarget.textContent = 'Copied';
+              } catch {}
+            }
+          }, 'Copy')
+        )
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Account type'),
+        el('strong', {}, `${state.kind} account`)
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Customer age'),
+        el('strong', {}, `${state.customer.age} years`)
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Deposit limit'),
+        el('strong', {}, `${money(10000)} per transaction`)
+      ),
+      el('div', { class: 'kv-item' },
+        el('span', {}, 'Withdrawal limit'),
+        el('strong', {}, `${money(state.limit)} per transaction`)
+      ),
+      state.minimum_balance > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Minimum balance'),
+        el('strong', {}, money(state.minimum_balance))
+      ) : null,
+      Number(state.interest_rate) > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Annual interest'),
+        el('strong', {}, `${state.interest_rate}% p.a. (whole rupees)`)
+      ) : null,
+      state.overdraft_limit > 0 ? el('div', { class: 'kv-item' },
+        el('span', {}, 'Overdraft limit'),
+        el('strong', {}, `${money(state.overdraft_limit)} (Available: ${money(state.available_overdraft)})`)
+      ) : null
+    ),
+    el('div', { class: 'btn-row', style: 'margin-top: 22px' },
+      Number(state.interest_rate) > 0 ? el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        onClick: () => send('interest')
+      }, 'Apply annual interest') : null,
+      el('button', { type: 'button', class: 'btn btn-secondary btn-grow', onClick: () => send('logout') }, 'Sign out')
+    )
+  );
+
+  const canSettle = state.minimum_balance > 0 && state.balance > 0;
+  const hasOverdraft = state.overdraft_limit > 0 && state.balance < 0;
+  const closureNote = hasOverdraft
+    ? `You have an outstanding overdraft of ${money(Math.abs(state.balance))}. Repay it before closing.`
+    : canSettle
+      ? `Your savings account holds ${money(state.balance)} (minimum balance ${money(state.minimum_balance)}). Use settlement to release the remaining balance and close the account.`
+      : state.balance > 0
+        ? `Your balance must be ₹0 before closing. Remaining balance: ${money(state.balance)}.`
+        : 'Permanently disable access to this account. Transaction history is retained locally.';
+
+  const dangerCard = el('article', { class: 'card danger-zone' },
+    el('div', { class: 'card-head' }, el('h2', { style: 'color: var(--danger)' }, canSettle ? 'Settle & close account' : 'Close account')),
+    el('p', { style: 'margin: 0 0 14px; color: var(--text-muted); font-size: 14px;' }, closureNote),
+    el('div', { class: 'btn-row' },
+      hasOverdraft ? el('button', {
+        type: 'button',
+        class: 'btn btn-secondary',
+        onClick: () => navigate('move', { mode: 'deposit' })
+      }, 'Repay overdraft') : null,
+      (!canSettle && state.balance > 0) ? el('button', {
+        type: 'button',
+        class: 'btn btn-secondary',
+        onClick: () => navigate('move', { mode: 'withdraw' })
+      }, 'Withdraw remaining balance') : null,
+      el('button', {
+        type: 'button',
+        class: 'btn btn-danger',
+        onClick: () => {
+          closeForm.reset();
+          if (canSettle) {
+            closeForm.dataset.action = 'settle';
+            closeDialogTitle.textContent = 'Settle & close account?';
+            closeDialogDesc.textContent = `This will release your remaining ${money(state.balance)} balance, record a settlement transaction, and permanently close your account.`;
+            closeSubmitBtn.textContent = `Settle ${money(state.balance)} & close`;
+          } else {
+            closeForm.dataset.action = 'close';
+            closeDialogTitle.textContent = 'Close this account?';
+            closeDialogDesc.textContent = 'This permanently disables access to your account. Your balance must be ₹0 before closing.';
+            closeSubmitBtn.textContent = 'Confirm closure';
+          }
+          closeDialog.showModal();
+        }
+      }, canSettle ? `Settle ${money(state.balance)} & close` : 'Close account')
+    )
+  );
+
+  app.append(
+    el('div', { class: 'page-head' },
+      el('h1', {}, 'My account'),
+      el('p', {}, 'Manage your profile, security PIN, and account settings.')
+    ),
+    el('div', { class: 'two-col' },
+      el('div', {}, overviewCard, dangerCard),
+      el('article', { class: 'card' },
+        el('div', { class: 'card-head' }, el('h2', {}, 'Edit profile')),
+        profileForm
+      )
+    )
+  );
+}
+
+function render() {
+  if (!state.token) {
+    renderLogin();
+    return;
+  }
+  renderHeader();
+  renderBanner();
+  app.innerHTML = '';
+  if (currentTab === 'move') renderMoveMoney();
+  else if (currentTab === 'activity') renderActivity();
+  else if (currentTab === 'account') renderAccount();
+  else renderHome();
+}
+
+function handleFormSubmit(e) {
+  e.preventDefault();
+  const action = e.currentTarget.dataset.action;
+  const payload = Object.fromEntries(new FormData(e.currentTarget));
+  send(action, payload);
+}
+
+async function send(action, data = {}) {
+  if (busy) return;
+  busy = true;
+  try {
+    const response = await fetch('/' + action, {
+      method: 'POST',
+      headers: {
+        'X-Session': state.token || '',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (result.error) {
+      if (closeDialog.open) closeDialog.close();
+      notice = { type: 'error', text: result.error };
+      renderBanner();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (action === 'logout' || action === 'close' || action === 'settle') {
+      if (closeDialog.open) closeDialog.close();
+      state = {};
+      justCreatedNumber = '';
+      currentTab = 'home';
+      notice = action === 'logout'
+        ? null
+        : { type: 'info', text: action === 'settle' ? 'Remaining balance settled and account closed.' : 'Your account has been closed.' };
+      renderLogin();
+      return;
+    }
+
+    state = result;
+    if (action === 'login') {
+      currentTab = 'home';
+      justCreatedNumber = '';
+      notice = null;
+    } else if (action === 'create') {
+      currentTab = 'home';
+      justCreatedNumber = result.number;
+      notice = null;
+    } else if (action === 'deposit') {
+      notice = { type: 'success', text: `Added ${money(data.amount)}. Available balance: ${money(result.balance)}.` };
+    } else if (action === 'withdraw') {
+      notice = { type: 'success', text: `Withdrew ${money(data.amount)}. Available balance: ${money(result.balance)}.` };
+    } else if (action === 'transfer') {
+      const ref = result.transfer_id ? ` (${result.transfer_id})` : '';
+      notice = { type: 'success', text: `Transferred ${money(data.amount)} to ${data.receiver}${ref}. Available balance: ${money(result.balance)}.` };
+    } else if (action === 'interest') {
+      notice = { type: 'success', text: `Annual interest of ${money(result.interest_earned)} applied. Available balance: ${money(result.balance)}.` };
+    } else if (action === 'update') {
+      notice = { type: 'success', text: 'Profile updated.' };
+    }
+    render();
+  } catch {
+    notice = { type: 'error', text: 'Connection lost. Reload and check your balance before retrying.' };
+    renderBanner();
+  } finally {
+    busy = false;
+  }
+}
+
+closeForm.addEventListener('submit', handleFormSubmit);
+document.getElementById('close-cancel').addEventListener('click', () => closeDialog.close());
+document.getElementById('transfer-cancel').addEventListener('click', () => {
+  pendingTransfer = null;
+  transferDialog.close();
+});
+document.getElementById('transfer-confirm').addEventListener('click', () => {
+  const payload = pendingTransfer;
+  pendingTransfer = null;
+  transferDialog.close();
+  if (payload) send('transfer', payload);
+});
+
+document.addEventListener('click', (e) => {
+  if (userMenuOpen && !e.target.closest('.user-menu-wrap')) {
+    userMenuOpen = false;
+    renderHeader();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && (userMenuOpen || mobileMenuOpen)) {
+    userMenuOpen = false;
+    mobileMenuOpen = false;
+    renderHeader();
+  }
+});
+
+renderLogin();
+</script>
+</body>
+</html>
